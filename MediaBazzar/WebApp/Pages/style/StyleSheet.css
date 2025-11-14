@@ -1,0 +1,30 @@
+﻿
+body {
+    padding-top: 56px; 
+}
+
+/* Header Styles */
+.navbar {
+    background-color: #f8f9fa; 
+}
+
+.navbar-brand {
+    color: #343a40; /* Dark text color */
+}
+
+.navbar-nav .nav-link {
+    color: #343a40; /* Dark text color */
+}
+
+/* Main Content Styles */
+.container {
+    margin-top: 20px; /* Space between navbar and main content */
+}
+
+/* Footer Styles */
+.footer {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    background-color: #f8f9fa; /* Light gray background */
+    text-align: center;
+}

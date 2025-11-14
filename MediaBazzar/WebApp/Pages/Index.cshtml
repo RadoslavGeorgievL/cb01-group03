@@ -1,0 +1,47 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = "/Pages/Shared/LayoutNoNavBar.cshtml"; // Specify the layout without the navbar
+
+    ViewData["Title"] = "Home page";
+}
+
+<style>
+    .custom-btn {
+        background-color: #ccc; /* Light gray background */
+        color: #333; /* Dark text color */
+        border: none; /* Remove button border */
+        font-size: 16px; /* Increase button text size */
+        padding: 10px 20px; /* Increase button padding */
+    }
+
+        .custom-btn:hover {
+            background-color: #bbb; /* Darken background color on hover */
+        }
+</style>
+<body style="padding-bottom: 80%;">
+<div class="container d-flex justify-content-center">
+    <h1> Media Bazzar</h1>
+</div>
+
+<div class="container d-flex justify-content-center">
+    <form method="post">
+        <!-- First name input -->
+        <div data-mdb-input-init class="form-outline mb-4">
+            <input asp-for="Username" type="text" id="form2Example1" class="form-control" />
+            <label asp-for="Username" class="form-label" for="form2Example1">First name</label>
+        </div>
+
+        <!-- Password input -->
+        <div data-mdb-input-init class="form-outline mb-4">
+            <input asp-for="Password" type="password" id="form2Example2" class="form-control" />
+            <label asp-for="Password" class="form-label" for="form2Example2">Password</label>
+        </div>
+
+        <!-- Submit button with custom class -->
+        <div class="container d-flex justify-content-center ">
+            <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-block custom-btn mb-4">Log in</button>
+        </div>
+    </form>
+</div>
+</body>

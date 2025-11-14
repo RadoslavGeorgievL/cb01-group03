@@ -1,0 +1,80 @@
+﻿@page
+@model WebApp.Pages.MyInfoModel
+@{
+}
+
+@if (ModelState.ContainsKey(string.Empty))
+{
+    <div class="alert alert-danger" role="alert">
+        @foreach (var error in ModelState[string.Empty].Errors)
+        {
+            @error.ErrorMessage <br />
+        }
+    </div>
+}
+
+<form method="post">
+    <div class="container mt-5">
+        <h1 class="text-center">My Info</h1>
+
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>User ID:</label>
+                    <input asp-for="UserID" type="text" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input asp-for="Username" type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input asp-for="Email" type="email" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>First Name:</label>
+                    <input asp-for="FirstName" type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Last Name:</label>
+                    <input asp-for="LastName" type="text" class="form-control">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Phone Number: </label>
+                    <input type="tel" asp-for="PhoneNumber" class="form-control" maxlength="9" pattern="\d{9}" title="Phone number must be exactly 9 digits." />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>BSN:</label>
+                    <input asp-for="BSN" type="text" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth:</label>
+                    <input asp-for="DateOfBirth" type="text" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Address:</label>
+                    <textarea asp-for="Adress" class="form-control"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Changes Button -->
+        <div class="row mt-3">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="btn btn-primary custom-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form method="post">
+    <!-- Export to PDF Button -->
+    <div class="row mt-3">
+        <div class="col-md-12 text-center">
+            <button type="submit" formaction="/MyInfo?handler=ExportToPdf" class="btn btn-secondary custom-btn">Export to PDF</button>
+        </div>
+    </div>
+</form>

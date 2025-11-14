@@ -1,0 +1,17 @@
+﻿@page
+@model TestingModel
+@{
+}
+
+<h1>All employees</h1>
+@if (Model.Employees.Count == 0)
+{
+    <p>There is no employees.</p>
+}
+else
+{
+    @foreach (var empl in Model.Employees)
+    {
+        <p>Last name : @empl.Username, @empl.LastName</p>
+    }
+}

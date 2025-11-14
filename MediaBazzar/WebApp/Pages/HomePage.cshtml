@@ -1,0 +1,60 @@
+﻿@page
+@model WebApp.Pages.HomePageModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div id="calendar"></div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                events: [
+        @foreach (var shift in Model.Shifts)
+        {
+            <text>{
+                            title: 'Shift',
+                            start: '@shift.shiftdate.ToString("yyyy-MM-dd")' + 'T' + '@shift.Starttime.ToString("hh\\:mm")',
+                            end: '@shift.shiftdate.ToString("yyyy-MM-dd")' + 'T' + '@shift.Endtime.ToString("hh\\:mm")',
+                            backgroundColor: '#008000', // Green background color
+                            borderColor: '#008000', // Green border color
+                            textColor: '#FFFFFF' // White text color
+                        }, </text>
+        }
+                        ],
+                eventClick: function (info) {
+                    // Display a message when an event is clicked
+                    alert('Event: ' + info.event.title + '\nStart: ' + info.event.start + '\nEnd: ' + info.event.end);
+                }
+            });
+            calendar.render();
+        });
+    </script>
+}
+
+@if (TempData["Checkin"] != null)
+{
+    <div class="alert alert-success">@TempData["Checkin"]</div>
+}
+
+@if (TempData["Checkout"] != null)
+{
+    <div class="alert alert-success">@TempData["Checkout"]</div>
+}
+
+@if (TempData["checkinErorr"] != null)
+{
+    <div class="alert alert-danger">@TempData["checkinErorr"]</div>
+}
+
+<form method="post">
+    <div class="container d-flex justify-content-center">
+        <button type="submit" name="action" value="checkin" data-mdb-button-init data-mdb-ripple-init class="btn btn-block custom-btn mb-4">Check in</button>
+    </div>
+    <div class="container d-flex justify-content-center">
+        <button type="submit" name="action" value="checkout" data-mdb-button-init data-mdb-ripple-init class="btn btn-block custom-btn mb-4">Check out</button>
+    </div>
+</form>
